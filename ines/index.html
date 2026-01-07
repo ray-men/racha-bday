@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Bday Racha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #D0EBFF;
+            font-family: 'Bungee', cursive;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            border: 4px solid #2B2D42;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+            max-width: 700px;
+            margin: 20px;
+        }
+
+        .title {
+            color: #EF233C;
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            color: #2B2D42;
+            font-size: 20px;
+            line-height: 1.8;
+            margin: 25px 0;
+            padding: 20px;
+            display: none;
+        }
+
+        .love-button {
+            background-color: #FFD93D;
+            color: #2B2D42;
+            padding: 15px 40px;
+            border: 3px solid #2B2D42;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+
+        .love-button:hover {
+            background-color: #EF233C;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .image-container {
+            display: none;
+            margin: 30px auto;
+            max-width: 400px;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+
+        .image-container.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .emoji-animation {
+            position: fixed;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .emoji {
+            position: absolute;
+            animation: float 3s linear forwards;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">HAPPY BIRTHDAY Racha 🎉</h1>
+        
+        <p class="message" id="bdayMessage">
+            Hey Racha! 👾<br>
+            Thank you for always being fun, kind, and for playing along with everything!  
+            You bring a lot of joy with your energy and humor.  
+            I'm really glad you're around and I just want you to know — I'm always here for you!  
+            Enjoy your day, eat all the cake, and keep being awesome! 🎂💐💛
+        </p>
+
+        <button class="love-button" onclick="showSurprise()">CLICK FOR A SURPRISE</button>
+
+        <div class="image-container" id="imageBox">
+            <img src="orihime2.jpg" alt="Happy Birthday" style="width:100%; border-radius:10px;">
+        </div>
+    </div>
+
+    <div class="emoji-animation" id="emojis"></div>
+
+    <script>
+        function showSurprise() {
+            const imageBox = document.getElementById('imageBox');
+            const bdayMessage = document.getElementById('bdayMessage');
+            imageBox.classList.add('show');
+            bdayMessage.style.display = 'block';
+
+            const emojiContainer = document.getElementById('emojis');
+            const emojis = ['🎂', '💐', '🎉', '🍰'];
+
+            for(let i = 0; i < 20; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.top = '100%';
+                emoji.style.fontSize = (25 + Math.random() * 35) + 'px';
+                emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.animationDuration = (2 + Math.random() * 3) + 's';
+                emojiContainer.appendChild(emoji);
+                emoji.addEventListener('animationend', () => emoji.remove());
+            }
+        }
+    </script>
+</body>
+</html>
